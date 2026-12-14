@@ -3,6 +3,8 @@ import { notFound } from "next/navigation";
 import { listarMaterias } from "@/lib/content";
 import { EDITORIAS } from "@/lib/site";
 import { ItemMateria } from "@/components/ItemMateria";
+import { lerImprensa } from "@/lib/imprensa";
+import { NaImprensa } from "@/components/NaImprensa";
 
 export function generateStaticParams() {
   return EDITORIAS.map((e) => ({ slug: e.slug }));
@@ -19,6 +21,7 @@ export default async function Editoria({ params }: PageProps<"/editoria/[slug]">
   const ed = EDITORIAS.find((e) => e.slug === slug);
   if (!ed) notFound();
   const itens = (await listarMaterias()).filter((m) => m.editoria === slug);
+  const imprensa = (await lerImprensa()).filter((n) => n.editoria === slug).slice(0, 6);
   return (
     <section className="pag-editoria">
       <h1>{ed.nome}</h1>
@@ -29,6 +32,7 @@ export default async function Editoria({ params }: PageProps<"/editoria/[slug]">
       ) : (
         <p className="vazio">Ainda não há matérias em {ed.nome}.</p>
       )}
+      <NaImprensa itens={imprensa} titulo={`${ed.nome} na imprensa`} />
     </section>
   );
 }

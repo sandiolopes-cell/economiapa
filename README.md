@@ -23,11 +23,20 @@ npm run dev
 | `/editoria/<slug>` | Lista de uma editoria (Mineração, Agro, Portos e Logística, Energia, Emprego e Renda, Negócios, Belém) |
 | `/materia/<slug>` | Matéria, com botões de compartilhar e download do card do Instagram |
 | `/links` | Link da bio do Instagram: últimas 6 matérias + botões (com UTM `instagram/bio`) |
+| `/imprensa` | Manchetes de economia de outros veículos (RSS), com link para o original |
 | `/sobre` | Sobre e expediente (tem campos a preencher) |
 | `/feed.xml`, `/sitemap.xml` | RSS e sitemap (matérias de exemplo ficam fora) |
 
 Indicadores no topo (dólar, Selic meta, IPCA 12 meses) vêm da API pública do Banco Central (SGS)
 e são atualizados a cada hora. Se a API falhar, aparece um aviso no lugar.
+
+## Notícias de outros veículos
+
+`src/lib/imprensa.ts` lê os RSS listados em `FONTES` a cada 30 minutos e mostra só título, fonte,
+data e link (o texto fica no site original). Cada manchete é encaixada numa editoria por palavras-chave.
+Para testar sem internet: `IMPRENSA_AMOSTRA=caminho/do/arquivo.xml npm run dev`.
+
+Fontes atuais: Diário do Pará (seção Seu Bolso) e Agência Brasil (Economia, filtrada para o que cita o Pará).
 
 ## Publicar na Vercel (painel funcionando online)
 

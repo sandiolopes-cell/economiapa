@@ -210,3 +210,24 @@ figcaption { font-size: 12.5px; color: var(--tinta-3); margin-top: 8px; }
   .corpo { font-size: 18.5px; }
   .share-card { margin-left: 0; }
 }
+
+/* ---------- Na imprensa (notícias de outros veículos) ---------- */
+.nav-imp { margin-left: auto; color: var(--verm); }
+.imprensa { padding: 34px 0 30px; border-bottom: 1px solid var(--tinta); }
+.pag-editoria .imprensa { border-bottom: 0; margin-top: 40px; }
+.imp-cab { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 1px solid var(--tinta); margin-bottom: 18px; }
+.imp-cab .rotulo { border: 0; margin: 0; }
+.imp-cab a { font-size: 13px; color: var(--verm); }
+.imp-lista { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 32px; }
+.pag-editoria > .imp-lista { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 24px; }
+.imp-lista li { padding: 14px 0 16px; border-bottom: 1px dotted var(--fio); }
+.imp-meta { display: flex; flex-wrap: wrap; gap: 4px 12px; margin: 0 0 6px; font-family: var(--f-mono), monospace; font-size: 11.5px; color: var(--tinta-3); }
+.imp-fonte { color: var(--verm); font-weight: 500; }
+.imp-tit { font-size: 15.5px; line-height: 1.38; font-weight: 500; }
+.imp-seta { color: var(--tinta-3); font-size: 13px; }
+.imp-nota, .imp-intro { margin: 14px 0 0; font-size: 12.5px; color: var(--tinta-3); }
+.imp-intro { max-width: 640px; font-size: 15px; margin-top: 16px; }
+@media (max-width: 900px) {
+  .imp-lista, .pag-editoria > .imp-lista { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) { .nav-imp { margin-left: 0; } }

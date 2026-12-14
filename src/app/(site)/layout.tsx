@@ -40,6 +40,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
             {EDITORIAS.map((e) => (
               <Link key={e.slug} href={`/editoria/${e.slug}`}>{e.nome}</Link>
             ))}
+            <Link href="/imprensa" className="nav-imp">Na imprensa</Link>
           </nav>
           <div className="wrap">
             <Suspense fallback={<p className="ind-vazio">Carregando indicadores…</p>}>

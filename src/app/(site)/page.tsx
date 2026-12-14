@@ -4,9 +4,11 @@ import { listarMaterias, montarCapa } from "@/lib/content";
 import { EDITORIAS } from "@/lib/site";
 import { dataCurta } from "@/lib/datas";
 import { ItemMateria, Chapeu } from "@/components/ItemMateria";
+import { lerImprensa } from "@/lib/imprensa";
+import { NaImprensa } from "@/components/NaImprensa";
 
 export default async function Capa() {
-  const lista = await listarMaterias();
+  const [lista, imprensa] = await Promise.all([listarMaterias(), lerImprensa()]);
   if (!lista.length) {
     return <p className="vazio">Nenhuma matéria publicada ainda. Publique a primeira em <Link href="/keystatic">/keystatic</Link>.</p>;
   }
@@ -32,6 +34,8 @@ export default async function Capa() {
           {destaques.map((m) => <ItemMateria key={m.slug} m={m} tamanho="m" />)}
         </div>
       </section>
+
+      <NaImprensa itens={imprensa.slice(0, 6)} />
 
       <div className="faixa-sec">
         <section className="ultimas">
