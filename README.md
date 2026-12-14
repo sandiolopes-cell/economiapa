@@ -1,36 +1,51 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# EconomiaPA — site do jornal
 
-## Getting Started
+Next.js 16 + Keystatic (painel de publicação). As matérias ficam em `content/materias/*.mdoc`
+e as fotos em `public/images/materias/`.
 
-First, run the development server:
+## Rodar no computador
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+- Site: http://localhost:3000
+- Painel da redação: http://localhost:3000/keystatic (em modo local grava direto nos arquivos)
+- Página para a bio do Instagram: http://localhost:3000/links
+- Card 1080×1350 de cada matéria: http://localhost:3000/card/<endereco-da-materia>
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Páginas
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Rota | O que é |
+| --- | --- |
+| `/` | Capa: manchete, destaques, últimas e blocos por editoria |
+| `/editoria/<slug>` | Lista de uma editoria (Mineração, Agro, Portos e Logística, Energia, Emprego e Renda, Negócios, Belém) |
+| `/materia/<slug>` | Matéria, com botões de compartilhar e download do card do Instagram |
+| `/links` | Link da bio do Instagram: últimas 6 matérias + botões (com UTM `instagram/bio`) |
+| `/sobre` | Sobre e expediente (tem campos a preencher) |
+| `/feed.xml`, `/sitemap.xml` | RSS e sitemap (matérias de exemplo ficam fora) |
 
-## Learn More
+Indicadores no topo (dólar, Selic meta, IPCA 12 meses) vêm da API pública do Banco Central (SGS)
+e são atualizados a cada hora. Se a API falhar, aparece um aviso no lugar.
 
-To learn more about Next.js, take a look at the following resources:
+## Publicar na Vercel (painel funcionando online)
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+1. Suba o projeto para um repositório no GitHub.
+2. Importe o repositório na Vercel.
+3. Variáveis de ambiente na Vercel:
+   - `NEXT_PUBLIC_SITE_URL` = endereço final do site (ex.: `https://economiapa.com.br`)
+   - `NEXT_PUBLIC_KEYSTATIC_REPO` = `usuario/repositorio`
+4. Abra `https://SEU-SITE/keystatic`. O Keystatic vai pedir para criar um GitHub App; siga o assistente.
+   Ele gera `KEYSTATIC_GITHUB_CLIENT_ID`, `KEYSTATIC_GITHUB_CLIENT_SECRET`, `KEYSTATIC_SECRET` e
+   `NEXT_PUBLIC_KEYSTATIC_GITHUB_APP_SLUG`: copie para as variáveis da Vercel e faça novo deploy.
+5. Daí em diante, cada matéria salva no painel vira um commit no GitHub e a Vercel atualiza o site
+   sozinha (leva 1 a 2 minutos).
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Sem o passo 3 e 4, o painel online não salva (o disco da Vercel é só leitura).
 
-## Deploy on Vercel
+## Trocar nome, editorias e cores
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Nome, slogan e editorias: `src/lib/site.ts`
+- Cores e tipografia: variáveis no topo de `src/app/globals.css`
+- @ do Instagram, WhatsApp, e-mail e links extras: pelo painel, em "Instagram e links"
