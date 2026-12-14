@@ -45,9 +45,12 @@ Fontes atuais: Diário do Pará (seção Seu Bolso) e Agência Brasil (Economia,
 3. Variáveis de ambiente na Vercel:
    - `NEXT_PUBLIC_SITE_URL` = endereço final do site (ex.: `https://economiapa.com.br`)
    - `NEXT_PUBLIC_KEYSTATIC_REPO` = `usuario/repositorio`
-4. Abra `https://SEU-SITE/keystatic`. O Keystatic vai pedir para criar um GitHub App; siga o assistente.
-   Ele gera `KEYSTATIC_GITHUB_CLIENT_ID`, `KEYSTATIC_GITHUB_CLIENT_SECRET`, `KEYSTATIC_SECRET` e
-   `NEXT_PUBLIC_KEYSTATIC_GITHUB_APP_SLUG`: copie para as variáveis da Vercel e faça novo deploy.
+4. O assistente automático do Keystatic só funciona rodando local. Online, crie o GitHub App à mão
+   (GitHub > Settings > Developer settings > GitHub Apps), com callback
+   `https://SEU-SITE/api/keystatic/github/oauth/callback`, permissão de escrita em Contents e
+   Pull requests, e instale só no repositório do site. Depois cadastre na Vercel:
+   `KEYSTATIC_GITHUB_CLIENT_ID`, `KEYSTATIC_GITHUB_CLIENT_SECRET`, `KEYSTATIC_SECRET` (texto aleatório
+   de 32+ caracteres) e `NEXT_PUBLIC_KEYSTATIC_GITHUB_APP_SLUG` (nome do app na URL), e faça novo deploy.
 5. Daí em diante, cada matéria salva no painel vira um commit no GitHub e a Vercel atualiza o site
    sozinha (leva 1 a 2 minutos).
 
